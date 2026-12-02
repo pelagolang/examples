@@ -15,8 +15,11 @@ fn main() {
     var lines = 0
     while true {
         switch io.readLine() {
-            case some(line): lines += 1
-            case none: break
+            case ok(some(line)): lines += 1
+            case ok(none): break
+            case err(e):
+                io.eprintln("read error: #(e.message)")
+                break
         }
     }
     print("lines read: #lines")
