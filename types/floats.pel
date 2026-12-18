@@ -21,4 +21,3 @@ fn main() {
     print(q + 0.2, q + 0.2 == 0.3)
     print(2.0.sqrt(), 7.5.floor(), 7.5.ceil(), 2.5.round())
 }
-

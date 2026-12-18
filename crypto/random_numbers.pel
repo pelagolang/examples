@@ -38,4 +38,3 @@ fn main() {
         case err(e): print("no system generator")
     }
 }
-
