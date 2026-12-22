@@ -18,7 +18,7 @@ fn describe(e: config_error) -> string {
 
 fn lookup(pairs: [(string, string)], key: string) -> string ! config_error {
     for (k, v) of pairs {
-        if k == key { return ok(v) }
+        if k == key { return ok(copy v) }
     }
     err(config_error.missing(copy key))
 }
