@@ -21,9 +21,9 @@ impl speaker for cat {
 fn announce<T: speaker>(x: T) { print(x.speak()) }
 
 fn largest<T: order>(items: [T]) -> T {
-    var best = items[0]
+    var best = copy items[0]
     for x of items {
-        if x > best { best = x }
+        if x > best { best = copy x }
     }
     best
 }
