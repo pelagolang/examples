@@ -2,14 +2,22 @@
 
 Small, complete programs for the [Pelago](https://github.com/pelagolang/pelago) language, one feature at a time, grouped by topic. Every example is checked and run with the real `pelago` tool in CI, and each one starts with a comment that says what it shows and what it prints.
 
-New to the language? Read the [guide](https://pelagolang.github.io/website/en-US/docs/guide/values) first, or the [tour](https://pelagolang.github.io/website/en-US/docs/tour). The full [documentation](https://pelagolang.github.io/website/en-US/docs/) has a page for every type, module and feature; this repository is the "show me the code" companion to it.
+New to the language? Read the [guide](https://pelagolang.github.io/en-US/docs/guide/values) first, or the [tour](https://pelagolang.github.io/en-US/docs/tour). The full [documentation](https://pelagolang.github.io/en-US/docs/) has a page for every type, module and feature; this repository is the "show me the code" companion to it.
 
 ## Run the examples
 
-You need the `pelago` tool. There are no binary releases yet, so build it from source (this needs a [Rust toolchain](https://rustup.rs)); see [Install](https://pelagolang.github.io/website/en-US/docs/getting-started/install):
+You need the `pelago` tool. There is no stable release yet, so install the nightly build (the [install page](https://pelagolang.github.io/en-US/docs/getting-started/install) has the other ways, including building from source).
 
+Linux and macOS:
+
+```sh
+curl -fsSL https://pelagolang.github.io/install.sh | sh -s -- --channel nightly
 ```
-cargo install --git https://github.com/pelagolang/pelago --locked pelago
+
+Windows (PowerShell):
+
+```powershell
+& ([scriptblock]::Create((irm https://pelagolang.github.io/install.ps1))) -Channel nightly
 ```
 
 Then, from the root of this repository (the commands are the same in PowerShell and bash):
@@ -24,7 +32,7 @@ pelago check basics/hello.pel          # parse, resolve names and check types on
 pelago fmt --check .                   # exit 1 if a file would be reformatted; drop --check to format in place
 ```
 
-`pelago run` compiles to native code in memory and runs it; the interpreter is the fallback (`--interp`) and a second opinion: every example here must print the same thing on both. For all options see [Command line](https://pelagolang.github.io/website/en-US/docs/tools/cli).
+`pelago run` compiles to native code in memory and runs it; the interpreter is the fallback (`--interp`) and a second opinion: every example here must print the same thing on both. For all options see [Command line](https://pelagolang.github.io/en-US/docs/tools/cli).
 
 A few examples are folders (`modules/imports`, `projects/rpn`): run the folder, for example `pelago run modules/imports`, so the files in it can import each other.
 
@@ -56,7 +64,7 @@ The `/// |` lines are the exact standard output the program must print; CI compa
 
 ### Basics
 
-Docs: [values](https://pelagolang.github.io/website/en-US/docs/guide/values), [functions](https://pelagolang.github.io/website/en-US/docs/guide/functions)
+Docs: [values](https://pelagolang.github.io/en-US/docs/guide/values), [functions](https://pelagolang.github.io/en-US/docs/guide/functions)
 
 | Example | Shows |
 |---|---|
@@ -71,7 +79,7 @@ Docs: [values](https://pelagolang.github.io/website/en-US/docs/guide/values), [f
 
 ### Types
 
-Docs: [types](https://pelagolang.github.io/website/en-US/docs/guide/types), [types](https://pelagolang.github.io/website/en-US/docs/reference/types)
+Docs: [types](https://pelagolang.github.io/en-US/docs/guide/types), [types](https://pelagolang.github.io/en-US/docs/reference/types)
 
 | Example | Shows |
 |---|---|
@@ -86,7 +94,7 @@ Docs: [types](https://pelagolang.github.io/website/en-US/docs/guide/types), [typ
 
 ### Braids
 
-Docs: [braids](https://pelagolang.github.io/website/en-US/docs/guide/braids)
+Docs: [braids](https://pelagolang.github.io/en-US/docs/guide/braids)
 
 | Example | Shows |
 |---|---|
@@ -96,7 +104,7 @@ Docs: [braids](https://pelagolang.github.io/website/en-US/docs/guide/braids)
 
 ### Collections
 
-Docs: [collections](https://pelagolang.github.io/website/en-US/docs/guide/collections)
+Docs: [collections](https://pelagolang.github.io/en-US/docs/guide/collections)
 
 | Example | Shows |
 |---|---|
@@ -107,7 +115,7 @@ Docs: [collections](https://pelagolang.github.io/website/en-US/docs/guide/collec
 
 ### Strings and regex
 
-Docs: [core](https://pelagolang.github.io/website/en-US/docs/library/core), [regex](https://pelagolang.github.io/website/en-US/docs/library/std/data/regex)
+Docs: [core](https://pelagolang.github.io/en-US/docs/library/core), [regex](https://pelagolang.github.io/en-US/docs/library/std/data/regex)
 
 | Example | Shows |
 |---|---|
@@ -117,7 +125,7 @@ Docs: [core](https://pelagolang.github.io/website/en-US/docs/library/core), [reg
 
 ### Errors, `option` and `result`
 
-Docs: [errors](https://pelagolang.github.io/website/en-US/docs/guide/errors)
+Docs: [errors](https://pelagolang.github.io/en-US/docs/guide/errors)
 
 | Example | Shows |
 |---|---|
@@ -128,7 +136,7 @@ Docs: [errors](https://pelagolang.github.io/website/en-US/docs/guide/errors)
 
 ### Iterators
 
-Docs: [core](https://pelagolang.github.io/website/en-US/docs/library/core)
+Docs: [core](https://pelagolang.github.io/en-US/docs/library/core)
 
 | Example | Shows |
 |---|---|
@@ -138,7 +146,7 @@ Docs: [core](https://pelagolang.github.io/website/en-US/docs/library/core)
 
 ### Files, input and output
 
-Docs: [io](https://pelagolang.github.io/website/en-US/docs/library/std/io)
+Docs: [io](https://pelagolang.github.io/en-US/docs/library/std/io)
 
 | Example | Shows |
 |---|---|
@@ -148,7 +156,7 @@ Docs: [io](https://pelagolang.github.io/website/en-US/docs/library/std/io)
 
 ### Time and dates
 
-Docs: [time](https://pelagolang.github.io/website/en-US/docs/library/std/time)
+Docs: [time](https://pelagolang.github.io/en-US/docs/library/std/time)
 
 | Example | Shows |
 |---|---|
@@ -159,7 +167,7 @@ Docs: [time](https://pelagolang.github.io/website/en-US/docs/library/std/time)
 
 ### Math and big numbers
 
-Docs: [math](https://pelagolang.github.io/website/en-US/docs/library/core/math), [math](https://pelagolang.github.io/website/en-US/docs/library/std/math)
+Docs: [math](https://pelagolang.github.io/en-US/docs/library/core/math), [math](https://pelagolang.github.io/en-US/docs/library/std/math)
 
 | Example | Shows |
 |---|---|
@@ -168,7 +176,7 @@ Docs: [math](https://pelagolang.github.io/website/en-US/docs/library/core/math),
 
 ### Hashes, keys, ciphers and random numbers
 
-Docs: [hashes](https://pelagolang.github.io/website/en-US/docs/library/std/hashes), [crypto](https://pelagolang.github.io/website/en-US/docs/library/std/crypto), [ciphers](https://pelagolang.github.io/website/en-US/docs/library/std/ciphers), [random](https://pelagolang.github.io/website/en-US/docs/library/std/random)
+Docs: [hashes](https://pelagolang.github.io/en-US/docs/library/std/hashes), [crypto](https://pelagolang.github.io/en-US/docs/library/std/crypto), [ciphers](https://pelagolang.github.io/en-US/docs/library/std/ciphers), [random](https://pelagolang.github.io/en-US/docs/library/std/random)
 
 | Example | Shows |
 |---|---|
@@ -180,7 +188,7 @@ Docs: [hashes](https://pelagolang.github.io/website/en-US/docs/library/std/hashe
 
 ### JSON
 
-Docs: [json](https://pelagolang.github.io/website/en-US/docs/library/std/data/json)
+Docs: [json](https://pelagolang.github.io/en-US/docs/library/std/data/json)
 
 | Example | Shows |
 |---|---|
@@ -190,7 +198,7 @@ Docs: [json](https://pelagolang.github.io/website/en-US/docs/library/std/data/js
 
 ### Concurrency
 
-Docs: [concurrency](https://pelagolang.github.io/website/en-US/docs/guide/concurrency)
+Docs: [concurrency](https://pelagolang.github.io/en-US/docs/guide/concurrency)
 
 | Example | Shows |
 |---|---|
@@ -202,7 +210,7 @@ Docs: [concurrency](https://pelagolang.github.io/website/en-US/docs/guide/concur
 
 ### Modules
 
-Docs: [modules](https://pelagolang.github.io/website/en-US/docs/guide/modules)
+Docs: [modules](https://pelagolang.github.io/en-US/docs/guide/modules)
 
 | Example | Shows |
 |---|---|
@@ -210,7 +218,7 @@ Docs: [modules](https://pelagolang.github.io/website/en-US/docs/guide/modules)
 
 ### Small programs
 
-Docs: [examples](https://pelagolang.github.io/website/en-US/docs/examples)
+Docs: [examples](https://pelagolang.github.io/en-US/docs/examples)
 
 | Example | Shows |
 |---|---|
@@ -227,10 +235,10 @@ Docs: [examples](https://pelagolang.github.io/website/en-US/docs/examples)
 
 | | |
 |---|---|
-| [Guide](https://pelagolang.github.io/website/en-US/docs/guide/values) | Values, functions, types, collections, errors, modules, concurrency, ownership |
-| [Library](https://pelagolang.github.io/website/en-US/docs/library) | `core` (always available) and `std` (import it), one page per type and module |
-| [Reference](https://pelagolang.github.io/website/en-US/docs/reference/lexical) | Lexical rules, keywords, operators, declarations, semantics |
-| [Tools](https://pelagolang.github.io/website/en-US/docs/tools/cli) | The command line, formatter, language server, `pelago.yaml`, targets |
+| [Guide](https://pelagolang.github.io/en-US/docs/guide/values) | Values, functions, types, collections, errors, modules, concurrency, ownership |
+| [Library](https://pelagolang.github.io/en-US/docs/library) | `core` (always available) and `std` (import it), one page per type and module |
+| [Reference](https://pelagolang.github.io/en-US/docs/reference/lexical) | Lexical rules, keywords, operators, declarations, semantics |
+| [Tools](https://pelagolang.github.io/en-US/docs/tools/cli) | The command line, formatter, language server, `pelago.yaml`, targets |
 | [`examples/tour.pel`](https://github.com/pelagolang/pelago/blob/main/examples/tour.pel) | One big file that shows the whole syntax; it is only parsed, not run |
 
 ## Editor setup
@@ -241,11 +249,11 @@ Docs: [examples](https://pelagolang.github.io/website/en-US/docs/examples)
 | Zed | [zed-pelago](https://github.com/pelagolang/zed-pelago) is not published yet; install it as a dev extension from a checkout. It needs `pelago` on your `PATH`. |
 | Neovim, Helix | No extension yet. [tree-sitter-pelago](https://github.com/pelagolang/tree-sitter-pelago) has the grammar and `pelago lsp` speaks the language server protocol over stdio. |
 
-See [Editors](https://pelagolang.github.io/website/en-US/docs/getting-started/editors) in the docs.
+See [Editors](https://pelagolang.github.io/en-US/docs/getting-started/editors) in the docs.
 
 ## A note on what the examples do not show yet
 
-- `spawn`, channels, `scope`, `lock` and `select` run as tasks on one worker; the operating-system thread layer exists in the runtime but the scheduler does not spread tasks over several threads yet.
+- `spawn`, channels, `scope`, `lock` and `select` run as tasks on one thread here. `workers(n)` spreads them over several operating system threads ([runtime](https://pelagolang.github.io/en-US/docs/guide/concurrency/runtime)); no example uses it yet.
 - A list is indexed from 0 upwards; indexing and slicing with negative numbers is for braids only (`o.first(-1)`).
 - A function cannot return a closure that uses its surroundings; return a `box<fn ...>` instead.
 
