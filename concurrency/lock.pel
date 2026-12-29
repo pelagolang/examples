@@ -8,7 +8,7 @@ fn main() {
     scope s {
         for i of 1..5 {
             const mine = copy total
-            s.spawn(() ~> mine.with(n ~> { n += i * 100 }))
+            s.spawn([sink mine] () ~> mine.with(n ~> { n += i * 100 }))
         }
     }
     print(total.with(n ~> n))
